@@ -216,3 +216,14 @@ Register-ScheduledTask -TaskName 'agent-man-yuQue-sync' `
 
 在上述上游 export/import 契约、无损往返与空机恢复全部实测通过前，只能称「人读快照已同步」，
 不得称「可恢复备份已完成」。
+
+---
+
+## 放弃记录（2026-12-15）
+
+这份契约曾照着做到一版实现：`src/backup.mjs`（165 行）、`src/restore.mjs`（79 行）、
+`test/backup.mjs`（264 行），外加 8 个共享文件的接线，停在 `abbf4fd`。但它依赖的
+`agent-man backup export/import` 上游接口至今不存在（本体 `docs/decisions.md` 第 590 行
+明确「当前版本不做」），功能本身也被否决：**本版本不提供备份与恢复，留档就是语雀上那两篇
+人读文档**。分支 `feat/backup-restore` 连同实现一起删除，不留补丁——真要做的那天，按本文
+从头重做，别去旧快照里挑，那份接线已经落后 main 至少两个修复（`msysHomeHint` 等）。
