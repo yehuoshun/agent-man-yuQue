@@ -115,7 +115,7 @@ $ agent-man-yuQue status
 
 ```console
 $ agent-man-yuQue status --json
-{"namespace":"你的登录名/你的库短名","home":"…","lastAt":"2026-11-20T00:31:12+08:00","tocAt":null,"tocPending":false,"docs":[…]}
+{"namespace":"你的登录名/你的库短名","home":"…","lastAt":"…","tocAt":null,"tocPending":false,"docs":[…]}
 ```
 
 `docs` 里每篇是 `{key,label,slug,title,url,hash,syncedAt,stale,why}`，`hash` 是 64 位 sha256。
