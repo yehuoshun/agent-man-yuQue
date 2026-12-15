@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { DEFAULT_NAMESPACE, findOnPath, homeOf, requireToken, resolveAgentMan, resolveConfig }
+import { DEFAULT_NAMESPACE, findOnPath, homeOf, msysHomeHint, requireToken, resolveAgentMan, resolveConfig }
   from '../src/index.mjs'
 import { clearDir, closeAllFakes } from './helpers.mjs'
 
@@ -132,4 +132,20 @@ test('PATH 上找 agent-man：找不到返回 null，找到必须是文件', () 
   } finally {
     clearDir(dir)
   }
+})
+test('AGENT_MAN_HOME 写成 MSYS 路径要点破：否则本体读空，同步出来是空文档', () => {
+  const hint = msysHomeHint({ AGENT_MAN_HOME: '/d/DeepseekWork/data/agent-man' })
+  if (process.platform !== 'win32') {
+    // 非 Windows 上 /d/... 就是普通绝对路径，不该多嘴。
+    assert.equal(hint, null)
+    return
+  }
+  assert.ok(hint !== null, 'MSYS 风格要给出提示，不许静默写空')
+  // 提示里必须带原路径与改法：只说"路径不对"，人还得自己猜该写成什么。
+  assert.ok(hint.includes('/d/DeepseekWork/data/agent-man'), '要复述人写的那条路径')
+  assert.ok(hint.includes('D:/DeepseekWork/data/agent-man'), '要给出盘符写法的改法')
+  // 盘符写法、没设、空串：都不该多嘴。
+  assert.equal(msysHomeHint({ AGENT_MAN_HOME: 'D:/DeepseekWork/data/agent-man' }), null)
+  assert.equal(msysHomeHint({}), null, '没设时别猜人家用哪份数据')
+  assert.equal(msysHomeHint({ AGENT_MAN_HOME: '   ' }), null)
 })

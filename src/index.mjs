@@ -9,6 +9,7 @@ export {
   fail,
   findOnPath,
   homeOf,
+  msysHomeHint,
   requireToken,
   resolveAgentMan,
   resolveConfig,

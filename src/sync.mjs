@@ -10,6 +10,7 @@ import {
   dataHomeOf,
   fail,
   homeOf,
+  msysHomeHint,
   requireToken,
   resolveAgentMan,
   resolveConfig,
@@ -242,6 +243,10 @@ export async function collectSources(env = process.env, options = {}) {
 export async function buildDocs(env = process.env, options = {}) {
   const now = toDate(options.now)
   const warnings = []
+  // 路径写错（MSYS 风格）时本体只会给出空数据，不报错：这一趟写出去的空文档必须提前说破，
+  // 否则留档看着成功、内容是空的。
+  const msysHint = msysHomeHint(env)
+  if (msysHint !== null) warnings.push(msysHint)
   const home = homeOf(env)
   const state = loadState(home, (one) => warnings.push(one))
   // 沿用上次的库名只对"读"成立：无参和 status 说清"上次往哪写"就够了。sync 是写操作，

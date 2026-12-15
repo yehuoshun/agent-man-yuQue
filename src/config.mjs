@@ -180,3 +180,18 @@ export function resolveAgentMan(env = process.env) {
 export function dataHomeOf(env = process.env) {
   return pick(env.AGENT_MAN_HOME, path.join(os.homedir(), '.agent-man'))
 }
+
+// MSYS 风格的 `/d/x`：在 Windows 上不是盘符路径，Node 会把它读成「当前盘符下的 \d\x」。
+// 本体拿到这种地址只会读到一个不存在的目录，四份取数全空，同步出来就是两篇空文档——
+// 既不报错也不写坏别的东西，静默写空才最坑（实测：`/d/DeepseekWork/data/agent-man` 推出空表，
+// 换成 `D:/DeepseekWork/data/agent-man` 内容立刻回来）。
+const MSYS_PATH = /^\/(?:[a-z]\/|[a-z]$)/i
+
+export function msysHomeHint(env = process.env) {
+  if (process.platform !== 'win32') return null
+  const raw = pick(env.AGENT_MAN_HOME, '')
+  if (raw === '' || !MSYS_PATH.test(raw)) return null
+  const fixed = raw.replace(/^\/([a-z])\//i, (_, drive) => `${drive.toUpperCase()}:/`)
+  return `AGENT_MAN_HOME 是 MSYS 路径（${raw}）：Windows 上会被当成"当前盘符下的 \\d\\…"，`
+    + `本体读不到数据、这一趟只会写出空文档；改成 ${fixed} 再跑`
+}

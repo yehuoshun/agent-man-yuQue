@@ -194,6 +194,11 @@ $ agent-man-yuQue sync                    # 什么都没变：一个请求都不
    （`AGENT_MAN_HOME=<…>/data/agent-man` → `<…>/data/agent-man-yuque`，数据自然都在 `data/` 下）；
 3. 都没有 → `~/.agent-man-yuque`。
 
+`AGENT_MAN_HOME` 在 Windows 上要写**盘符路径**（`D:/…/data/agent-man`）。MSYS 风格的
+`/d/…/data/agent-man` 在 Node 眼里是「当前盘符下的 `\d\…`」：本体读到一个空目录、四份取数全空，
+这一趟就把两篇**空**文档推上去——不报错，静默写空（实测踩过一次）。插件见到这种写法会先
+`! ` 一句把原路径与改法点出来（`msysHomeHint`），照着改再跑。
+
 ## 退出码
 
 | 码 | 含义 |
