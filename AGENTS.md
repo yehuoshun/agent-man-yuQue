@@ -14,6 +14,7 @@
   `render` / `sync` / `state` + `index` 门面）、`test/`（一模块一个测试文件 + `helpers.mjs`）、
   `scripts/`（卫生自查）、`docs/`（接口事实）。
   `src/` 与 `test/` 根是平铺的模块表，不再往下分目录。
+- 仓库内每个代码文件和 Markdown 文件均不得超过 300 行；超出时按职责拆分，门面保留原公开名。
 
 ## 数据来源只许走本体 CLI
 
