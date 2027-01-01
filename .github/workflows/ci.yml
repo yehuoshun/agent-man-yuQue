@@ -59,13 +59,13 @@ jobs:
         shell: bash
         run: node scripts/check-style.mjs
 
-      - name: node --test
+      - name: npm test
         shell: bash
         env:
           TZ: ${{ matrix.tz || 'UTC' }}
         run: |
           set -o pipefail
-          node --test 2>&1 | tee node-test.log
+          npm test 2>&1 | tee node-test.log
 
       # 红了才跑：把最后一段输出贴成注解。公开仓库里没登录也能看见红在哪，因为日志本身要鉴权。
       - name: 失败时把输出贴成注解
@@ -75,7 +75,7 @@ jobs:
           node -e "
           const fs = require('node:fs')
           if (!fs.existsSync('node-test.log')) {
-            console.log('::error::检查没过，没有 node --test 日志可贴（看上面那一步）')
+            console.log('::error::检查没过，没有 npm test 日志可贴（看上面那一步）')
             process.exit(0)
           }
           const t = fs.readFileSync('node-test.log', 'utf8')
