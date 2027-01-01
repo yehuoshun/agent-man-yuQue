@@ -15,7 +15,9 @@ import {
   resolveAgentMan,
   resolveConfig,
 } from './config.mjs'
-import { renderMemory, renderSituation, stampOf } from './render.mjs'
+import { renderMemory } from './render-memory.mjs'
+import { renderSituation } from './render.mjs'
+import { stampOf } from './render-shared.mjs'
 import { hashOf, loadState, saveState } from './state.mjs'
 
 const RUN_TIMEOUT_MS = 20000
