@@ -2,6 +2,9 @@ node_modules/
 tmp/
 *.log
 
+# 运行数据应放在仓库外；忽略任意层级的 data/ 只作防误提交兜底，不用于存放或搬迁数据
+data/
+
 # 插件自己的运行态：AGENT_MAN_YUQUE_HOME 一旦被指到仓库内，state 不许进库
 .agent-man-yuque/
 state.json
