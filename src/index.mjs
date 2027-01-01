@@ -19,17 +19,7 @@ export { renderSituation, situationCore } from './render.mjs'
 export { renderMemory } from './render-memory.mjs'
 export { stampOf } from './render-shared.mjs'
 export { emptyState, hashOf, loadState, saveState, statePath } from './state.mjs'
-export {
-  agentManVersion,
-  agoOf,
-  agoPhrase,
-  buildDocs,
-  collectSources,
-  missingTocDocs,
-  runAgentMan,
-  senseLine,
-  statusJson,
-  statusView,
-  syncRun,
-  tocNodesOf,
-} from './sync.mjs'
+export { agentManVersion, collectSources, runAgentMan } from './host.mjs'
+export { agoOf, agoPhrase, buildDocs, senseLine, statusJson, statusView } from './view.mjs'
+export { missingTocDocs, tocNodesOf } from './toc.mjs'
+export { syncRun } from './sync.mjs'
