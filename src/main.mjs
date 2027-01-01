@@ -2,7 +2,8 @@
 // 退出码只用 0 / 64（参数错）/ 69（依赖缺失）/ 75（超时），其余算 1。
 import { describeLine } from './describe.mjs'
 import { fail } from './config.mjs'
-import { senseLine, statusJson, statusView, syncRun } from './sync.mjs'
+import { senseLine, statusJson, statusView } from './view.mjs'
+import { syncRun } from './sync.mjs'
 
 const USAGE = [
   '用法：agent-man-yuQue <命令>',

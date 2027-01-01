@@ -53,9 +53,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      # 卫生三条（行宽 / BOM / CRLF）也进 CI：Windows 腿的 checkout 是验 CRLF 的唯一机会，
+      # 卫生四条（行宽 / BOM / CRLF / 行数 ≤300）也进 CI：Windows 腿的 checkout 是验 CRLF 的唯一机会，
       # 这条同时把本文件自己也管住（check-style 会走全仓，含 .github/）。
-      - name: 卫生三条（行宽 / BOM / CRLF）
+      - name: 卫生四条（行宽 / BOM / CRLF / 行数 ≤300）
         shell: bash
         run: node scripts/check-style.mjs
 
