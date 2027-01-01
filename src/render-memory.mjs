@@ -72,4 +72,3 @@ export function renderMemory({ memory, rules, self, stamp, home, version }) {
   ].join('\n')
   return { core, body }
 }
-
