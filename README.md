@@ -250,12 +250,12 @@ $ agent-man-yuQue sync                    # 什么都没变：一个请求都不
 ## 测试
 
 ```powershell
-npm test                       # == node --test "test/*.test.mjs"（只测当前检出的顶层用例）
-node scripts/check-style.mjs   # 行宽 ≤110 / 行数 ≤300 / UTF-8 无 BOM / 零 CRLF，有命中列 文件:行号 并退 1
+npm test
+node scripts/check-style.mjs
 ```
 
-CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）跑的就是这两条
-（`node --test "test/*.test.mjs"` + `check-style`）：Ubuntu 与 Windows，
+[启动器](scripts/test.mjs)只取顶层 `test/*.test.mjs`，新用例自动纳入，不递归临时目录或假件。
+CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）跑这两条：Ubuntu 与 Windows，
 具体 Node 版本与时区支持矩阵以 CI 配置为准；零依赖，所以没有 install 步骤。
 
 用例用 `node:http` 起一个假语雀服务（形状照真实响应抄：`{meta,data}` 双层、`_serializer`、

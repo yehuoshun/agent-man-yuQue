@@ -7,6 +7,6 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "bin": { "agent-man-yuQue": "./bin/agent-man-yuQue.mjs" },
-  "scripts": { "test": "node --test \"test/*.test.mjs\"", "integration": "node tools/integration.mjs" },
+  "scripts": { "test": "node scripts/test.mjs", "integration": "node tools/integration.mjs" },
   "files": ["bin/", "src/", "tools/", "README.md", "AGENTS.md", "LICENSE"]
 }
