@@ -11,8 +11,9 @@
 - 具名 `export function`；跨目录（`bin/`、`test/`）只 import `src/index.mjs` 门面，
   不直接摸 `src/` 里的零件。
 - 目录：`bin/`（薄壳，只接退出码）、`src/`（`main` 分派 + `describe` / `config` / `api` /
-  `render` / `sync` / `state` + `index` 门面）、`test/`（一模块一个测试文件 + `helpers.mjs`）、
-  `scripts/`（卫生自查）、`docs/`（接口事实）。
+  `render` / `render-shared` / `render-memory` / `host` / `view` / `toc` / `sync` / `state`
+  + `index` 门面）、`test/`（一模块一个测试文件 + `helpers.mjs` 假件门面 + `fake-agent-man` /
+  `fake-yuque` / `sync-harness`）、`scripts/`（卫生自查）、`docs/`（接口事实）。
   `src/` 与 `test/` 根是平铺的模块表，不再往下分目录。
 - 仓库内每个代码文件和 Markdown 文件均不得超过 300 行；超出时按职责拆分，门面保留原公开名。
 
@@ -22,7 +23,7 @@
 **不许**直接读 `~/.agent-man` 下的文件：那是第二真源，形状随时会变，绕过 CLI 等于把插件焊死在
 内部实现上。
 
-递给本体的 env 要筛（`src/sync.mjs` 的 `envForHost`）：`YUQUE_TOKEN` 与插件的 `AGENT_MAN_YUQUE_*`
+递给本体的 env 要筛（`src/host.mjs` 的 `envForHost`）：`YUQUE_TOKEN` 与插件的 `AGENT_MAN_YUQUE_*`
 一律不递——本体不需要凭据，凭据不该离开本进程；它还会为看不懂的 `AGENT_MAN_*` 键刷「不对应任何
 配置键」的警告。反过来 `AGENT_MAN_HOME`、`PATH`、`ComSpec`、`SystemRoot`、`PATHEXT` 一个都不能少，
 Windows 上少一个就起不来。`.cmd` / `.bat` 靠 `cmd.exe` 跑，拼命令行时路径要自己加引号
@@ -47,7 +48,7 @@ Windows 上少一个就起不来。`.cmd` / `.bat` 靠 `cmd.exe` 跑，拼命令
   5xx / 网络 / 形状认不出要说那件事本身，别冤枉权限。
 - 限流是账号级共享，撞 429 停下报原文、不自动重试。
 
-改假语雀（`test/helpers.mjs`）时，回包形状必须照 facts 抄（`{meta, data}` 双层、`_serializer`、
+改假语雀（`test/fake-yuque.mjs`）时，回包形状必须照 facts 抄（`{meta, data}` 双层、`_serializer`、
 `format: markdown`、404 无 `code`），否则测试只挡得住「对着假接口通、对着真接口挂」。
 
 ## 测试
@@ -58,7 +59,7 @@ Windows 上少一个就起不来。`.cmd` / `.bat` 靠 `cmd.exe` 跑，拼命令
 
 关键约束（改动时别弄丢）：无参零请求零写盘、`--dry-run` 零写请求、同内容不重发、
 哈希只算正文稳定内核（不含时刻、页脚与相对时间文案）、state.json 原子写、坏 state.json 当空状态不崩。
-卫生三条（行宽 / BOM / CRLF）用 `node scripts/check-style.mjs` 自查，提交前跑一遍。
+卫生四条（行宽 / BOM / CRLF / 行数 ≤300）用 `node scripts/check-style.mjs` 自查，提交前跑一遍。
 
 **`tools/integration.mjs` 不进 `npm test`**：它起真本体 CLI + 假语雀 + 真插件，跑一趟两分钟
 （含一条跨整分钟的等待），塞进 `node --test` 会把 CI 拖长十倍。它验的是**两仓联调**——契约形状、

@@ -34,7 +34,7 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://github.com/yehuoshun/agent-man-yu
 
 ```powershell
 node --test                    # 期望 tests 55 / pass 55 / fail 0
-node scripts/check-style.mjs   # 期望三行 ok
+node scripts/check-style.mjs   # 期望四行 ok
 ```
 
 ## 4. 本体自己的单测
